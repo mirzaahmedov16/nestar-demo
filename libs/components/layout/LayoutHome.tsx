@@ -4,6 +4,9 @@ import { Box, Stack } from "@mui/material";
 import Top from "../Top";
 import Footer from "../Footer";
 import HeaderFilter from "../homepage/HeaderFilter";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 export default function withLayoutHome<P extends object>(Page: NextPage<P>): NextPage<P> {
   const PageWithLayout: NextPage<P> = (props) => (
