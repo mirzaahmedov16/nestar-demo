@@ -39,9 +39,6 @@ const Top = () => {
             <Link href={"/community"}>
               <div>Community</div>
             </Link>
-            <Link href={"/mypage"}>
-              <div>My Page</div>
-            </Link>
             <Link href={"/cs"}>
               <div>CS</div>
             </Link>
