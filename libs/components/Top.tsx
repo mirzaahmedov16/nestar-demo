@@ -4,8 +4,10 @@ import { Box, Stack } from "@mui/material";
 import Link from "next/link";
 import MenuItem from "@mui/material/MenuItem";
 import Menu from "@mui/material/Menu";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 const Top = () => {
+  const device = useDeviceDetect();
   const [colorChange, setColorChange] = useState(false);
 
   /** LIFECYCLES **/
@@ -16,6 +18,28 @@ const Top = () => {
     window.addEventListener("scroll", changeNavbarColor);
     return () => window.removeEventListener("scroll", changeNavbarColor);
   }, []);
+
+  if (device === "mobile") {
+    return (
+      <Stack className={"top"}>
+        <Link href={"/"}>
+          <div>Home</div>
+        </Link>
+        <Link href={"/property"}>
+          <div>Properties</div>
+        </Link>
+        <Link href={"/agent"}>
+          <div>Agents</div>
+        </Link>
+        <Link href={"/community"}>
+          <div>Community</div>
+        </Link>
+        <Link href={"/cs"}>
+          <div>CS</div>
+        </Link>
+      </Stack>
+    );
+  }
 
   return (
     <Stack className={"navbar"}>

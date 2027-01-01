@@ -5,10 +5,12 @@ import { useRouter } from "next/router";
 import { Stack } from "@mui/material";
 import Top from "../Top";
 import Footer from "../Footer";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 export default function withLayoutBasic<P extends object>(Page: NextPage<P>): NextPage<P> {
   const PageWithLayout: NextPage<P> = (props) => {
     const router = useRouter();
+    const device = useDeviceDetect();
 
     const memoizedValues = useMemo(() => {
       let title = "",
@@ -20,6 +22,11 @@ export default function withLayoutBasic<P extends object>(Page: NextPage<P>): Ne
         case "/property":
           title = "Property Search";
           desc = "We are glad to see you again!";
+          bgImage = "/img/banner/properties.png";
+          break;
+        case "/property/detail":
+          title = "Property Detail";
+          desc = "Home / For Rent";
           bgImage = "/img/banner/properties.png";
           break;
         case "/agent":
@@ -69,6 +76,29 @@ export default function withLayoutBasic<P extends object>(Page: NextPage<P>): Ne
 
       return { title, desc, bgImage, authHeader };
     }, [router.pathname]);
+
+    if (device === "mobile") {
+      return (
+        <>
+          <Head>
+            <title>Nestar</title>
+          </Head>
+          <Stack id="mobile-wrap">
+            <Stack id={"top"}>
+              <Top />
+            </Stack>
+
+            <Stack id={"main"}>
+              <Page {...props} />
+            </Stack>
+
+            <Stack id={"footer"}>
+              <Footer />
+            </Stack>
+          </Stack>
+        </>
+      );
+    }
 
     return (
       <>

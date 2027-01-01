@@ -3,8 +3,11 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import { Stack, Box } from "@mui/material";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 const Footer = () => {
+  const device = useDeviceDetect();
+
   return (
     <Stack className={"footer-container"}>
       <Stack className={"main"}>
@@ -32,13 +35,15 @@ const Footer = () => {
           </Box>
         </Stack>
         <Stack className={"right"}>
-          <Box component={"div"} className={"top"}>
-            <strong>keep yourself up to date</strong>
-            <div>
-              <input type="text" placeholder={"Your Email"} />
-              <span>Subscribe</span>
-            </div>
-          </Box>
+          {device !== "mobile" && (
+            <Box component={"div"} className={"top"}>
+              <strong>keep yourself up to date</strong>
+              <div>
+                <input type="text" placeholder={"Your Email"} />
+                <span>Subscribe</span>
+              </div>
+            </Box>
+          )}
           <Box component={"div"} className={"bottom"}>
             <div>
               <strong>Popular Search</strong>
@@ -66,7 +71,7 @@ const Footer = () => {
       </Stack>
       <Stack className={"second"}>
         <span>© Nestar - All rights reserved. Nestar {new Date().getFullYear()}</span>
-        <span>Privacy · Terms · Sitemap</span>
+        {device !== "mobile" && <span>Privacy · Terms · Sitemap</span>}
       </Stack>
     </Stack>
   );
