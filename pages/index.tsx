@@ -1,3 +1,4 @@
+import Events from "@/libs/components/homepage/Events";
 import withLayoutMain from "@/libs/components/layout/LayoutHome";
 import { Box, Stack } from "@mui/material";
 import { NextPage } from "next";
@@ -45,6 +46,7 @@ const Home: NextPage = () => {
           </Stack>
         </Stack>
       </Stack>
+      <Events />
     </Stack>
   );
 };
