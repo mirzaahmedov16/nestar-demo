@@ -5,9 +5,37 @@ import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper";
 import TopAgentCard from "./TopAgentCard";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 const TopAgents = () => {
+  const device = useDeviceDetect();
   const [topAgents, setTopAgents] = useState<number[]>([1, 2, 3, 4, 5, 6, 7]);
+
+  if (device === "mobile") {
+    return (
+      <Stack className={"top-agents"}>
+        <Stack className={"container"}>
+          <Stack className={"info-box"}>
+            <span>Top Agents</span>
+          </Stack>
+          <Stack className={"wrapper"}>
+            <Swiper
+              className={"top-agents-swiper"}
+              slidesPerView={"auto"}
+              centeredSlides={true}
+              spaceBetween={29}
+            >
+              {topAgents.map((agent) => (
+                <SwiperSlide key={agent} className={"top-agents-slide"}>
+                  <TopAgentCard />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </Stack>
+        </Stack>
+      </Stack>
+    );
+  }
 
   return (
     <Stack className={"top-agents"}>

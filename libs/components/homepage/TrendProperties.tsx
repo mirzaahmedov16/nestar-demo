@@ -5,9 +5,37 @@ import EastIcon from "@mui/icons-material/East";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper";
 import TrendPropertyCard from "./TrendPropertyCard";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 const TrendProperties = () => {
+  const device = useDeviceDetect();
   const [trendProperties, setTrendProperties] = useState<number[]>([1, 2, 3, 4, 5, 6, 7]);
+
+  if (device === "mobile") {
+    return (
+      <Stack className={"trend-properties"}>
+        <Stack className={"container"}>
+          <Stack className={"info-box"}>
+            <span>Trend Properties</span>
+          </Stack>
+          <Stack className={"card-box"}>
+            <Swiper
+              className={"trend-property-swiper"}
+              slidesPerView={"auto"}
+              centeredSlides={true}
+              spaceBetween={15}
+            >
+              {trendProperties.map((property) => (
+                <SwiperSlide key={property} className={"trend-property-slide"}>
+                  <TrendPropertyCard />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </Stack>
+        </Stack>
+      </Stack>
+    );
+  }
 
   return (
     <Stack className={"trend-properties"}>
