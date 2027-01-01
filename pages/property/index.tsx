@@ -5,10 +5,12 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
 import Filter from "@/libs/components/property/Filter";
 import PropertyCard from "@/libs/components/property/PropertyCard";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 const sortOptions = ["New", "Lowest Price", "Highest Price"];
 
 const PropertyList: NextPage = () => {
+  const device = useDeviceDetect();
   const [properties, setProperties] = useState<number[]>([1, 2, 3, 4, 5, 6, 7, 8, 9]);
   const [currentPage, setCurrentPage] = useState(1);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -19,6 +21,10 @@ const PropertyList: NextPage = () => {
     setFilterSortName(name);
     setAnchorEl(null);
   };
+
+  if (device === "mobile") {
+    return <Stack>PROPERTIES MOBILE</Stack>;
+  }
 
   return (
     <div id="property-list-page" style={{ position: "relative" }}>
